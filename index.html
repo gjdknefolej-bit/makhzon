@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جرد ومخزون التجار — إدارة المواد والبيع بالصورة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Cairo', system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <!-- شاشة بداية التطبيق -->
+  <div id="splashScreen" class="fixed inset-0 z-[90] bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-6 transition-opacity duration-500">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-7 text-center space-y-6 shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-900/50">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+      </div>
+
+      <div class="space-y-1.5">
+        <h2 class="text-2xl font-extrabold text-white">جرد ومخزون التجار</h2>
+        <p class="text-xs text-slate-400">إدارة المواد والبيع بالصورة — جاهز للعمل على الموبايل</p>
+      </div>
+
+      <!-- الدائرة الصغيرة وبجانبها عبارة الحقوق -->
+      <div class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-bold">
+        <span class="w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-emerald-500/25 shrink-0"></span>
+        <span>الحقوق محفوظة لدى سجاد غالب</span>
+      </div>
+
+      <button
+        id="enterAppBtn"
+        type="button"
+        class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg transition cursor-pointer"
+      >
+        الدخول إلى التطبيق
+      </button>
+    </div>
+  </div>
+
+  <!-- حاوية التنبيهات -->
+  <div id="toastContainer" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">جرد ومخزون التجار</h1>
+            <p class="text-xs sm:text-sm text-slate-500">جبس بورد • سقف ثانوي • زوايا حديد • براغي وبلاستيك</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500 font-semibold">إجمالي المواد</div>
+            <div id="statTotalItems" class="text-lg font-extrabold text-slate-900 tabular-nums">0</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200/80 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] text-amber-700 font-semibold">نواقص المخزون</div>
+            <div id="statLowStock" class="text-lg font-extrabold text-amber-700 tabular-nums">0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl px-3 py-2 text-center">
+            <div class="text-[11px] text-emerald-700 font-semibold">خصومات اليوم</div>
+            <div id="statTodaySales" class="text-lg font-extrabold text-emerald-700 tabular-nums">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="openSellPhotoBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-2xl shadow-sm transition cursor-pointer">
+            <span>بيع عبر صورة</span>
+          </button>
+          <button id="openAddItemBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-3.5 py-2.5 rounded-2xl transition cursor-pointer">
+            <span>+ إضافة مادة</span>
+          </button>
+          <button id="resetDemoBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
+            <span>استعادة الافتراضي</span>
+          </button>
+          <button id="installAppBtn" type="button" class="hidden inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
+            <span>تثبيت التطبيق</span>
+          </button>
+          <button id="exportBackupBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
+            <span>تصدير نسخة</span>
+          </button>
+          <label class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
+            <span>استيراد</span>
+            <input id="importBackupInput" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="inline-flex bg-white p-1 rounded-2xl border border-slate-200 shadow-xs w-fit">
+        <button id="tabInventoryBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white transition cursor-pointer">المخزون والجرد</button>
+        <button id="tabHistoryBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-2">
+          <span>سجل المبيعات والخصم</span>
+          <span id="historyBadge" class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-full tabular-nums">0</span>
+        </button>
+      </div>
+
+      <div id="inventoryFilters" class="flex flex-wrap items-center gap-2">
+        <input id="searchInput" type="text" placeholder="ابحث عن مادة (مثال: زاوية، جبس...)" class="w-full sm:w-64 bg-white border border-slate-200 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button id="lowStockFilterBtn" type="button" class="px-3.5 py-2.5 rounded-2xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-amber-50 transition cursor-pointer">النواقص فقط</button>
+      </div>
+    </div>
+
+    <section id="inventorySection" class="space-y-4">
+      <div class="hidden md:block bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500">
+                <th class="py-3.5 px-4">المادة والألوان</th>
+                <th class="py-3.5 px-4">الوحدة</th>
+                <th class="py-3.5 px-4">سعر الجملة</th>
+                <th class="py-3.5 px-4">سعر المفرد</th>
+                <th class="py-3.5 px-4">الإجمالي المتبقي</th>
+                <th class="py-3.5 px-4">الحالة</th>
+                <th class="py-3.5 px-4 text-center">إدارة وتعديل</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="inventoryCards" class="grid grid-cols-1 gap-3 md:hidden"></div>
+    </section>
+
+    <section id="historySection" class="hidden space-y-4">
+      <div id="historyList" class="grid grid-cols-1 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- نافذة إضافة مادة -->
+  <div id="addItemModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl w-full max-w-lg overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h2 class="text-lg font-extrabold text-slate-900">إضافة مادة جديدة للمخزن</h2>
+        <button type="button" data-close-modal="addItemModal" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">×</button>
+      </div>
+      <form id="addItemForm" class="p-6 space-y-4">
+        <input name="name" type="text" required placeholder="اسم المادة" class="w-full rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
+        <div class="grid grid-cols-2 gap-4">
+          <select name="unit" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm bg-white">
+            <option value="لوح">لوح</option>
+            <option value="قطعة">قطعة</option>
+            <option value="كرتون">كرتون</option>
+            <option value="رول">رول</option>
+            <option value="متر">متر</option>
+          </select>
+          <input name="stock" type="number" min="0" required placeholder="الكمية الأولية" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <input name="wholesalePrice" type="number" min="0" required placeholder="سعر الجملة" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
+          <input name="retailPrice" type="number" min="0" required placeholder="سعر المفرد" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
+        </div>
+        <input name="minStock" type="number" min="0" value="10" class="w-full rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
+        <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
+          <input name="seedDefaultVariants" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
+          <span>إنشاء لون افتراضي تلقائياً</span>
+        </label>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal="addItemModal" class="px-4 py-2.5 rounded-2xl border border-slate-300 text-sm font-bold cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة البيع عبر صورة -->
+  <div id="sellPhotoModal" class="fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h2 class="text-lg font-extrabold text-slate-900">بيع عبر تصوير الورقة</h2>
+        <button type="button" data-close-modal="sellPhotoModal" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">×</button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" id="sampleReceipt1Btn" class="px-3 py-2.5 rounded-2xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-950 text-right cursor-pointer">ورقة 1: سقف ثانوي 5 (بدون لون)</button>
+            <button type="button" id="sampleReceipt2Btn" class="px-3 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 text-right cursor-pointer">ورقة 2: خشبي 3 + جبس 10 + زاوية 20</button>
+          </div>
+          <div id="receiptPreviewBox" class="bg-amber-50/70 border border-amber-200 rounded-3xl p-4 min-h-[180px]">
+            <div class="flex justify-between text-[11px] text-amber-800 font-bold border-b border-amber-200 pb-2 mb-2">
+              <span>معاينة الورقة</span>
+              <span id="receiptSourceLabel">جاهز</span>
+            </div>
+            <div id="receiptVisualContent" class="text-xs text-slate-700"></div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col">
+          <div id="extractedRowsContainer" class="space-y-3 flex-1"></div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <div class="text-xs text-slate-500">الإجمالي: <span id="estimatedTotal" class="font-extrabold text-slate-900 text-sm">0</span></div>
+            <button type="button" id="confirmDeductBtn" class="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm cursor-pointer">تأكيد الخصم</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إدارة الألوان -->
+  <div id="variantManagerModal" class="fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <div>
+          <h2 id="variantModalTitle" class="text-lg font-extrabold text-slate-900">إدارة الألوان</h2>
+          <p id="variantModalSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" data-close-modal="variantManagerModal" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">×</button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <form id="addVariantForm" class="bg-slate-50 border border-slate-200 rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input name="colorName" type="text" required placeholder="اسم اللون" class="sm:col-span-2 bg-white border border-slate-300 rounded-2xl px-3.5 py-2.5 text-sm" />
+          <input name="qty" type="number" min="0" required placeholder="الكمية" class="bg-white border border-slate-300 rounded-2xl px-3.5 py-2.5 text-sm" />
+          <button type="submit" class="px-4 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm cursor-pointer">+ إضافة</button>
+        </form>
+        <div id="variantsListContainer" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = { ITEMS: 'merchant_inv_items_v2', SALES: 'merchant_inv_sales_v2' };
+
+    function createColorSvg(bgHex, accentHex, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220"><rect width="320" height="220" fill="${bgHex}"/><rect x="24" y="154" width="272" height="44" rx="10" fill="#0f172a" opacity="0.72"/><text x="160" y="182" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    const DEMO_ITEMS = [
+      {
+        id: 'cs-1', name: 'سقف ثانوي 60×60', aliases: ['سقف', 'سقف ثانوي'], unit: 'كرتون', wholesalePrice: 38000, retailPrice: 43000, minStock: 15,
+        variants: [
+          { id: 'v-cs-white', color: 'أبيض مطفي', aliases: ['أبيض'], qty: 12, wholesalePrice: 37500, retailPrice: 42500, photos: [createColorSvg('#f8fafc', '#94a3b8', 'أبيض مطفي')] },
+          { id: 'v-cs-wood', color: 'خشبي جوزي', aliases: ['خشبي', 'جوزي'], qty: 4, wholesalePrice: 42000, retailPrice: 48000, photos: [createColorSvg('#78350f', '#fde68a', 'خشبي جوزي')] },
+          { id: 'v-cs-gray', color: 'رمادي سادة', aliases: ['رمادي'], qty: 6, wholesalePrice: 39000, retailPrice: 44500, photos: [createColorSvg('#64748b', '#cbd5e1', 'رمادي سادة')] },
+        ],
+      },
+      {
+        id: 'gb-1', name: 'ألواح جبس بورد', aliases: ['جبس'], unit: 'لوح', wholesalePrice: 12000, retailPrice: 14500, minStock: 20,
+        variants: [
+          { id: 'v-gb-std', color: 'عادي (أبيض)', aliases: ['عادي'], qty: 55, wholesalePrice: 12000, retailPrice: 14500, photos: [createColorSvg('#f1f5f9', '#cbd5e1', 'جبس عادي')] },
+        ],
+      },
+      {
+        id: 'za-1', name: 'زوايا حديد مجلفن', aliases: ['زاوية'], unit: 'قطعة', wholesalePrice: 1500, retailPrice: 2000, minStock: 60,
+        variants: [
+          { id: 'v-za-galv', color: 'مجلفن فضي', aliases: ['فضي'], qty: 240, wholesalePrice: 1500, retailPrice: 2000, photos: [createColorSvg('#e2e8f0', '#64748b', 'زاوية حديد')] },
+        ],
+      },
+    ];
+
+    const SAMPLE_RECEIPTS = {
+      1: { label: 'ورقة 1', lines: [{ rawText: 'سقف ثانوي 5', qty: 5, mode: 'retail', forceAmbiguous: true }], handwriting: ['• سقف ثانوي — 5 (بدون لون)'] },
+      2: { label: 'ورقة 2', lines: [{ rawText: 'سقف ثانوي خشبي 3', qty: 3, mode: 'wholesale' }, { rawText: 'جبس بورد 10', qty: 10, mode: 'retail' }], handwriting: ['• سقف ثانوي خشبي — 3', '• جبس بورد — 10'] },
+    };
+
+    const state = { items: [], sales: [], activeTab: 'inventory', search: '', onlyLowStock: false, extractedRows: [], currentReceiptLabel: 'ورقة بيع' };
+    const getTotalStock = (item) => (item.variants || []).reduce((s, v) => s + Number(v.qty || 0), 0);
+    const formatNumber = (n) => Number(n || 0).toLocaleString('ar-IQ');
+
+    function loadState() {
+      try {
+        state.items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS)) || structuredClone(DEMO_ITEMS);
+        state.sales = JSON.parse(localStorage.getItem(STORAGE_KEYS.SALES)) || [];
+      } catch {
+        state.items = structuredClone(DEMO_ITEMS);
+        state.sales = [];
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(state.items));
+      localStorage.setItem(STORAGE_KEYS.SALES, JSON.stringify(state.sales));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg text-sm font-bold';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    function renderStats() {
+      document.getElementById('statTotalItems').textContent = formatNumber(state.items.length);
+      document.getElementById('statLowStock').textContent = formatNumber(state.items.filter(i => getTotalStock(i) <= i.minStock).length);
+      document.getElementById('statTodaySales').textContent = formatNumber(state.sales.filter(s => !s.undone).reduce((a, s) => a + s.lines.reduce((x, l) => x + l.qty, 0), 0));
+      document.getElementById('historyBadge').textContent = formatNumber(state.sales.filter(s => !s.undone).length);
+    }
+
+    function renderInventory() {
+      const q = state.search.trim().toLowerCase();
+      const rows = state.items.filter(i => (!q || i.name.toLowerCase().includes(q)) && (!state.onlyLowStock || getTotalStock(i) <= i.minStock));
+      document.getElementById('inventoryTableBody').innerHTML = rows.map(item => {
+        const total = getTotalStock(item);
+        const low = total <= item.minStock;
+        return `
+          <tr>
+            <td class="py-3.5 px-4 font-bold">${item.name} <div class="text-xs text-slate-400">${(item.variants || []).map(v => `${v.color} (${v.qty})`).join(' • ')}</div></td>
+            <td class="py-3.5 px-4">${item.unit}</td>
+            <td class="py-3.5 px-4 tabular-nums">${formatNumber(item.wholesalePrice)}</td>
+            <td class="py-3.5 px-4 tabular-nums">${formatNumber(item.retailPrice)}</td>
+            <td class="py-3.5 px-4 tabular-nums font-extrabold ${low ? 'text-amber-700' : ''}">${formatNumber(total)}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${low ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${low ? 'منخفض' : 'متوفر'}</span></td>
+            <td class="py-3.5 px-4 text-center"><button type="button" onclick="openVariantManager('${item.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold cursor-pointer">الألوان</button></td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('inventoryCards').innerHTML = rows.map(item => `
+        <div class="bg-white rounded-3xl border border-slate-200 p-4 space-y-2">
+          <div class="font-extrabold">${item.name}</div>
+          <div class="text-xs text-slate-500">الإجمالي: ${formatNumber(getTotalStock(item))} ${item.unit}</div>
+          <button type="button" onclick="openVariantManager('${item.id}')" class="w-full py-2 rounded-2xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">إدارة الألوان</button>
+        </div>
+      `).join('');
+    }
+
+    function renderHistory() {
+      document.getElementById('historyList').innerHTML = state.sales.length
+        ? state.sales.map(s => `<div class="bg-white rounded-3xl border border-slate-200 p-4 text-sm font-bold flex justify-between"><span>${s.sourceLabel}</span><span class="text-emerald-700">${formatNumber(s.total)}</span></div>`).join('')
+        : `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-sm text-slate-500">لا توجد عمليات خصم بعد.</div>`;
+    }
+
+    function openVariantManager(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      document.getElementById('addVariantForm').dataset.itemId = itemId;
+      document.getElementById('variantModalTitle').textContent = `ألوان: ${item.name}`;
+      document.getElementById('variantsListContainer').innerHTML = item.variants.map(v => `
+        <div class="flex items-center justify-between border border-slate-200 rounded-2xl p-3">
+          <span class="font-bold text-sm">${v.color} (${v.qty} ${item.unit})</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="adjustQty('${item.id}','${v.id}',-1)" class="px-3 py-1 rounded-xl bg-rose-50 text-rose-700 font-bold cursor-pointer">-</button>
+            <button type="button" onclick="adjustQty('${item.id}','${v.id}',1)" class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+      openModal('variantManagerModal');
+    }
+
+    function adjustQty(itemId, variantId, delta) {
+      const v = state.items.find(i => i.id === itemId)?.variants.find(x => x.id === variantId);
+      if (!v) return;
+      v.qty = Math.max(0, Number(v.qty || 0) + delta);
+      saveState();
+      renderStats();
+      renderInventory();
+      openVariantManager(itemId);
+    }
+
+    function loadSampleReceipt(num) {
+      const sample = SAMPLE_RECEIPTS[num];
+      state.currentReceiptLabel = sample.label;
+      document.getElementById('receiptSourceLabel').textContent = sample.label;
+      document.getElementById('receiptVisualContent').innerHTML = sample.handwriting.map(h => `<div>${h}</div>`).join('');
+      state.extractedRows = sample.lines.map((l, idx) => ({
+        uid: `${Date.now()}-${idx}`,
+        rawText: l.rawText,
+        itemId: state.items[0]?.id || '',
+        variantId: state.items[0]?.variants?.[0]?.id || '',
+        qty: l.qty,
+        mode: l.mode,
+      }));
+      renderExtractedRows();
+    }
+
+    function renderExtractedRows() {
+      let total = 0;
+      document.getElementById('extractedRowsContainer').innerHTML = state.extractedRows.map(r => {
+        const item = state.items.find(i => i.id === r.itemId) || state.items[0];
+        const price = r.mode === 'wholesale' ? item.wholesalePrice : item.retailPrice;
+        total += price * r.qty;
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+            <div class="text-xs font-bold">${r.rawText} — الكمية: ${r.qty}</div>
+            <select onchange="changeRowVariant('${r.uid}', this.value)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+              ${item.variants.map(v => `<option value="${v.id}" ${v.id === r.variantId ? 'selected' : ''}>${v.color} (متبقي: ${v.qty})</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('estimatedTotal').textContent = formatNumber(total);
+    }
+
+    function changeRowVariant(uid, variantId) {
+      const row = state.extractedRows.find(r => r.uid === uid);
+      if (row) row.variantId = variantId;
+    }
+
+    const openModal = (id) => { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); };
+    const closeModal = (id) => { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); };
+
+    document.getElementById('enterAppBtn').addEventListener('click', () => {
+      const splash = document.getElementById('splashScreen');
+      splash.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => splash.classList.add('hidden'), 450);
+    });
+
+    document.getElementById('openAddItemBtn').addEventListener('click', () => openModal('addItemModal'));
+    document.getElementById('openSellPhotoBtn').addEventListener('click', () => { loadSampleReceipt(1); openModal('sellPhotoModal'); });
+    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
+    document.getElementById('sampleReceipt1Btn').addEventListener('click', () => loadSampleReceipt(1));
+    document.getElementById('sampleReceipt2Btn').addEventListener('click', () => loadSampleReceipt(2));
+
+    document.getElementById('addItemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name')).trim();
+      const stock = Number(fd.get('stock') || 0);
+      const wholesalePrice = Number(fd.get('wholesalePrice') || 0);
+      const retailPrice = Number(fd.get('retailPrice') || 0);
+      state.items.unshift({
+        id: `item-${Date.now()}`, name, aliases: [], unit: String(fd.get('unit')), wholesalePrice, retailPrice, minStock: Number(fd.get('minStock') || 10),
+        variants: [{ id: `var-${Date.now()}`, color: 'أساسي', aliases: [], qty: stock, wholesalePrice, retailPrice, photos: [] }],
+      });
+      saveState(); renderStats(); renderInventory(); e.target.reset(); closeModal('addItemModal'); showToast('تمت الإضافة');
+    });
+
+    document.getElementById('addVariantForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const itemId = e.currentTarget.dataset.itemId;
+      const item = state.items.find(i => i.id === itemId);
+      const fd = new FormData(e.target);
+      item.variants.push({ id: `var-${Date.now()}`, color: String(fd.get('colorName')).trim(), aliases: [], qty: Number(fd.get('qty') || 0), wholesalePrice: item.wholesalePrice, retailPrice: item.retailPrice, photos: [] });
+      saveState(); renderStats(); renderInventory(); openVariantManager(itemId); e.target.reset();
+    });
+
+    document.getElementById('confirmDeductBtn').addEventListener('click', () => {
+      let total = 0;
+      const lines = state.extractedRows.map(r => {
+        const item = state.items.find(i => i.id === r.itemId);
+        const v = item.variants.find(x => x.id === r.variantId) || item.variants[0];
+        const price = r.mode === 'wholesale' ? item.wholesalePrice : item.retailPrice;
+        total += price * r.qty;
+        v.qty = Math.max(0, v.qty - r.qty);
+        return { itemId: item.id, itemName: item.name, qty: r.qty, mode: r.mode };
+      });
+      state.sales.unshift({ id: `sale-${Date.now()}`, createdAt: new Date().toISOString(), sourceLabel: state.currentReceiptLabel, lines, total, undone: false });
+      saveState(); renderStats(); renderInventory(); renderHistory(); closeModal('sellPhotoModal'); showToast('تم الخصم');
+    });
+
+    document.getElementById('tabInventoryBtn').addEventListener('click', () => {
+      document.getElementById('inventorySection').classList.remove('hidden');
+      document.getElementById('historySection').classList.add('hidden');
+    });
+    document.getElementById('tabHistoryBtn').addEventListener('click', () => {
+      document.getElementById('inventorySection').classList.add('hidden');
+      document.getElementById('historySection').classList.remove('hidden');
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderInventory(); });
+    document.getElementById('lowStockFilterBtn').addEventListener('click', () => { state.onlyLowStock = !state.onlyLowStock; renderInventory(); });
+    document.getElementById('resetDemoBtn').addEventListener('click', () => { state.items = structuredClone(DEMO_ITEMS); state.sales = []; saveState(); renderStats(); renderInventory(); renderHistory(); showToast('تمت الاستعادة'); });
+
+    loadState();
+    renderStats();
+    renderInventory();
+    renderHistory();
+  </script>
+</body>
+</html>
