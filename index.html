@@ -50,7 +50,6 @@
         <p class="text-xs text-slate-400">إدارة المواد والبيع بالصورة — جاهز للعمل على الموبايل</p>
       </div>
 
-      <!-- الدائرة الصغيرة وبجانبها عبارة الحقوق -->
       <div class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-bold">
         <span class="w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-emerald-500/25 shrink-0"></span>
         <span>الحقوق محفوظة لدى سجاد غالب</span>
@@ -67,11 +66,11 @@
   </div>
 
   <!-- حاوية التنبيهات -->
-  <div id="toastContainer" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0"></div>
+  <div id="toastContainer" class="fixed bottom-4 left-4 z-[80] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0"></div>
 
   <!-- الشريط العلوي -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
@@ -81,7 +80,7 @@
           </div>
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">جرد ومخزون التجار</h1>
-            <p class="text-xs sm:text-sm text-slate-500">جبس بورد • سقف ثانوي • زوايا حديد • براغي وبلاستيك</p>
+            <p class="text-xs sm:text-sm text-slate-500">جبس بورد • سقف ثانوي • زوايا حديد • قراءة ذكية للورقة</p>
           </div>
         </div>
 
@@ -100,26 +99,30 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="openSellPhotoBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-2xl shadow-sm transition cursor-pointer">
-            <span>بيع عبر صورة</span>
+        <div class="flex items-center gap-2">
+          <button id="openSellPhotoBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-2xl shadow-sm transition cursor-pointer">
+            <span>📷 تصوير ورقة مبيعات</span>
           </button>
           <button id="openAddItemBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-3.5 py-2.5 rounded-2xl transition cursor-pointer">
             <span>+ إضافة مادة</span>
           </button>
-          <button id="resetDemoBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
-            <span>استعادة الافتراضي</span>
-          </button>
-          <button id="installAppBtn" type="button" class="hidden inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
-            <span>تثبيت التطبيق</span>
-          </button>
-          <button id="exportBackupBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
+        </div>
+      </div>
+
+      <!-- شريط أدوات ثانوي مرتب -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+        <span class="text-slate-400 font-semibold">إدارة النسخ والبيانات المحلية</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="exportBackupBtn" type="button" class="inline-flex items-center gap-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
             <span>تصدير نسخة</span>
           </button>
-          <label class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3 py-2.5 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
+          <label class="inline-flex items-center gap-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
             <span>استيراد</span>
             <input id="importBackupInput" type="file" accept="application/json" class="hidden" />
           </label>
+          <button id="resetDemoBtn" type="button" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1.5 rounded-xl transition cursor-pointer">
+            <span>استعادة الافتراضي</span>
+          </button>
         </div>
       </div>
     </div>
@@ -191,11 +194,7 @@
           <input name="wholesalePrice" type="number" min="0" required placeholder="سعر الجملة" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
           <input name="retailPrice" type="number" min="0" required placeholder="سعر المفرد" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
         </div>
-        <input name="minStock" type="number" min="0" value="10" class="w-full rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
-        <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
-          <input name="seedDefaultVariants" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
-          <span>إنشاء لون افتراضي تلقائياً</span>
-        </label>
+        <input name="minStock" type="number" min="0" value="10" placeholder="حد التنبيه للنواقص" class="w-full rounded-2xl border border-slate-300 px-4 py-2.5 text-sm" />
         <div class="flex justify-end gap-2">
           <button type="button" data-close-modal="addItemModal" class="px-4 py-2.5 rounded-2xl border border-slate-300 text-sm font-bold cursor-pointer">إلغاء</button>
           <button type="submit" class="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">حفظ</button>
@@ -204,32 +203,80 @@
     </div>
   </div>
 
-  <!-- نافذة البيع عبر صورة -->
+  <!-- نافذة البيع عبر صورة + قراءة الخط اليدوي -->
   <div id="sellPhotoModal" class="fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-        <h2 class="text-lg font-extrabold text-slate-900">بيع عبر تصوير الورقة</h2>
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">تصوير ورقة المبيعات والخصم الذكي</h2>
+          <p class="text-xs text-slate-500">التقط صورة للورقة المكتوبة باليد ليقرأها التطبيق ويخصم الكميات تلقائياً</p>
+        </div>
         <button type="button" data-close-modal="sellPhotoModal" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">×</button>
       </div>
+
       <div class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 space-y-3">
-          <div class="grid grid-cols-1 gap-2">
-            <button type="button" id="sampleReceipt1Btn" class="px-3 py-2.5 rounded-2xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-950 text-right cursor-pointer">ورقة 1: سقف ثانوي 5 (بدون لون)</button>
-            <button type="button" id="sampleReceipt2Btn" class="px-3 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 text-right cursor-pointer">ورقة 2: خشبي 3 + جبس 10 + زاوية 20</button>
+        <!-- العمود الأيمن: الكاميرا + إعدادات مطوية -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="inline-flex items-center justify-center gap-2 px-3.5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer transition">
+              <span>📷 التقاط / رفع صورة</span>
+              <input id="receiptCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+            <button type="button" id="analyzeReceiptBtn" class="px-3.5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer transition disabled:opacity-50">
+              تحليل الخط اليدوي
+            </button>
           </div>
-          <div id="receiptPreviewBox" class="bg-amber-50/70 border border-amber-200 rounded-3xl p-4 min-h-[180px]">
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="sampleReceipt1Btn" class="px-3 py-2 rounded-2xl border border-amber-300 bg-amber-50 text-[11px] font-bold text-amber-950 text-right cursor-pointer">تجربة 1: سقف 5</button>
+            <button type="button" id="sampleReceipt2Btn" class="px-3 py-2 rounded-2xl border border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-800 text-right cursor-pointer">تجربة 2: خشبي + جبس</button>
+          </div>
+
+          <div id="receiptPreviewBox" class="bg-amber-50/60 border border-amber-200 rounded-3xl p-4 min-h-[190px] flex flex-col justify-between">
             <div class="flex justify-between text-[11px] text-amber-800 font-bold border-b border-amber-200 pb-2 mb-2">
               <span>معاينة الورقة</span>
               <span id="receiptSourceLabel">جاهز</span>
             </div>
-            <div id="receiptVisualContent" class="text-xs text-slate-700"></div>
+            <div id="receiptVisualContent" class="text-xs text-slate-700 space-y-2 flex-1 flex items-center justify-center">
+              <span class="text-slate-400">اختر صورة أو ورقة تجريبية</span>
+            </div>
+            <div id="receiptStatusText" class="text-[11px] text-slate-500 mt-2"></div>
           </div>
+
+          <details class="bg-slate-50 border border-slate-200 rounded-3xl p-4">
+            <summary class="text-xs font-extrabold text-slate-800 cursor-pointer flex items-center justify-between">
+              <span>⚙️ إعدادات القراءة الذكية (محلياً)</span>
+              <span class="text-[10px] text-emerald-700 font-bold">لا يُرفع لـ GitHub</span>
+            </summary>
+            <div class="mt-3 space-y-3">
+              <input id="visionApiKeyInput" type="password" placeholder="Gemini API Key (يُحفظ على الجهاز)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="visionModelSelect" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold">
+                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                  <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                </select>
+                <select id="deductModeSelect" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold">
+                  <option value="review">مراجعة قبل الخصم</option>
+                  <option value="auto">خصم تلقائي مباشر</option>
+                </select>
+              </div>
+              <button type="button" id="saveVisionSettingsBtn" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+                حفظ الإعدادات على الجهاز
+              </button>
+            </div>
+          </details>
         </div>
+
+        <!-- العمود الأيسر: المواد المستخرجة وتأكيد الخصم -->
         <div class="lg:col-span-7 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-900">المواد المستخرجة للخصم</h3>
+            <button type="button" id="addManualRowBtn" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">+ إضافة سطر يدوي</button>
+          </div>
           <div id="extractedRowsContainer" class="space-y-3 flex-1"></div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <div class="text-xs text-slate-500">الإجمالي: <span id="estimatedTotal" class="font-extrabold text-slate-900 text-sm">0</span></div>
-            <button type="button" id="confirmDeductBtn" class="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm cursor-pointer">تأكيد الخصم</button>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div class="text-xs text-slate-500">الإجمالي التقديري: <span id="estimatedTotal" class="font-extrabold text-slate-900 text-sm tabular-nums">0</span></div>
+            <button type="button" id="confirmDeductBtn" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">تأكيد الخصم الآن</button>
           </div>
         </div>
       </div>
@@ -258,7 +305,16 @@
   </div>
 
   <script>
-    const STORAGE_KEYS = { ITEMS: 'merchant_inv_items_v2', SALES: 'merchant_inv_sales_v2' };
+    const STORAGE_KEYS = {
+      ITEMS: 'merchant_inv_items_v2',
+      SALES: 'merchant_inv_sales_v2',
+      VISION_CFG: 'merchant_inv_vision_cfg_v1',
+    };
+
+    const cloneData = (obj) => {
+      if (typeof structuredClone === 'function') return structuredClone(obj);
+      return JSON.parse(JSON.stringify(obj));
+    };
 
     function createColorSvg(bgHex, accentHex, label) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220"><rect width="320" height="220" fill="${bgHex}"/><rect x="24" y="154" width="272" height="44" rx="10" fill="#0f172a" opacity="0.72"/><text x="160" y="182" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="18" font-weight="700">${label}</text></svg>`;
@@ -289,22 +345,42 @@
     ];
 
     const SAMPLE_RECEIPTS = {
-      1: { label: 'ورقة 1', lines: [{ rawText: 'سقف ثانوي 5', qty: 5, mode: 'retail', forceAmbiguous: true }], handwriting: ['• سقف ثانوي — 5 (بدون لون)'] },
-      2: { label: 'ورقة 2', lines: [{ rawText: 'سقف ثانوي خشبي 3', qty: 3, mode: 'wholesale' }, { rawText: 'جبس بورد 10', qty: 10, mode: 'retail' }], handwriting: ['• سقف ثانوي خشبي — 3', '• جبس بورد — 10'] },
+      1: { label: 'ورقة 1', lines: [{ rawText: 'سقف ثانوي 5', itemHint: 'سقف ثانوي', colorHint: '', qty: 5, mode: 'retail' }], handwriting: ['• سقف ثانوي — 5 (بدون لون)'] },
+      2: { label: 'ورقة 2', lines: [{ rawText: 'سقف ثانوي خشبي 3', itemHint: 'سقف ثانوي', colorHint: 'خشبي', qty: 3, mode: 'wholesale' }, { rawText: 'جبس بورد 10', itemHint: 'جبس', colorHint: '', qty: 10, mode: 'retail' }], handwriting: ['• سقف ثانوي خشبي — 3', '• جبس بورد — 10'] },
     };
 
-    const state = { items: [], sales: [], activeTab: 'inventory', search: '', onlyLowStock: false, extractedRows: [], currentReceiptLabel: 'ورقة بيع' };
+    const state = {
+      items: [],
+      sales: [],
+      activeTab: 'inventory',
+      search: '',
+      onlyLowStock: false,
+      extractedRows: [],
+      currentReceiptLabel: 'ورقة بيع',
+      compressedImageBase64: '',
+      visionCfg: { apiKey: '', model: 'gemini-2.5-flash', deductMode: 'review' },
+    };
+
     const getTotalStock = (item) => (item.variants || []).reduce((s, v) => s + Number(v.qty || 0), 0);
     const formatNumber = (n) => Number(n || 0).toLocaleString('ar-IQ');
 
     function loadState() {
       try {
-        state.items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS)) || structuredClone(DEMO_ITEMS);
+        state.items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS)) || cloneData(DEMO_ITEMS);
         state.sales = JSON.parse(localStorage.getItem(STORAGE_KEYS.SALES)) || [];
+        const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.VISION_CFG) || '{}');
+        state.visionCfg = {
+          apiKey: cfg.apiKey || '',
+          model: cfg.model || 'gemini-2.5-flash',
+          deductMode: cfg.deductMode || 'review',
+        };
       } catch {
-        state.items = structuredClone(DEMO_ITEMS);
+        state.items = cloneData(DEMO_ITEMS);
         state.sales = [];
       }
+      document.getElementById('visionApiKeyInput').value = state.visionCfg.apiKey;
+      document.getElementById('visionModelSelect').value = state.visionCfg.model;
+      document.getElementById('deductModeSelect').value = state.visionCfg.deductMode;
     }
 
     function saveState() {
@@ -312,19 +388,48 @@
       localStorage.setItem(STORAGE_KEYS.SALES, JSON.stringify(state.sales));
     }
 
-    function showToast(msg) {
+    function saveVisionConfig() {
+      state.visionCfg = {
+        apiKey: document.getElementById('visionApiKeyInput').value.trim(),
+        model: document.getElementById('visionModelSelect').value,
+        deductMode: document.getElementById('deductModeSelect').value,
+      };
+      localStorage.setItem(STORAGE_KEYS.VISION_CFG, JSON.stringify(state.visionCfg));
+      showToast('تم حفظ إعدادات القراءة محلياً');
+    }
+
+    function showToast(msg, saleIdForUndo = null) {
       const box = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = 'bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg text-sm font-bold';
-      el.textContent = msg;
+      el.className = 'bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg text-sm font-bold flex items-center justify-between gap-3';
+      const span = document.createElement('span');
+      span.textContent = msg;
+      el.appendChild(span);
+
+      if (saleIdForUndo) {
+        const undoBtn = document.createElement('button');
+        undoBtn.type = 'button';
+        undoBtn.textContent = 'تراجع';
+        undoBtn.className = 'px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer shrink-0';
+        undoBtn.onclick = () => {
+          undoSale(saleIdForUndo);
+          el.remove();
+        };
+        el.appendChild(undoBtn);
+      }
+
       box.appendChild(el);
-      setTimeout(() => el.remove(), 2500);
+      setTimeout(() => el.remove(), saleIdForUndo ? 7000 : 2800);
     }
 
     function renderStats() {
       document.getElementById('statTotalItems').textContent = formatNumber(state.items.length);
       document.getElementById('statLowStock').textContent = formatNumber(state.items.filter(i => getTotalStock(i) <= i.minStock).length);
-      document.getElementById('statTodaySales').textContent = formatNumber(state.sales.filter(s => !s.undone).reduce((a, s) => a + s.lines.reduce((x, l) => x + l.qty, 0), 0));
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayCount = state.sales
+        .filter(s => !s.undone && String(s.createdAt || '').slice(0, 10) === todayKey)
+        .reduce((a, s) => a + s.lines.reduce((x, l) => x + Number(l.qty || 0), 0), 0);
+      document.getElementById('statTodaySales').textContent = formatNumber(todayCount);
       document.getElementById('historyBadge').textContent = formatNumber(state.sales.filter(s => !s.undone).length);
     }
 
@@ -357,8 +462,35 @@
 
     function renderHistory() {
       document.getElementById('historyList').innerHTML = state.sales.length
-        ? state.sales.map(s => `<div class="bg-white rounded-3xl border border-slate-200 p-4 text-sm font-bold flex justify-between"><span>${s.sourceLabel}</span><span class="text-emerald-700">${formatNumber(s.total)}</span></div>`).join('')
+        ? state.sales.map(s => `
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-sm font-extrabold ${s.undone ? 'line-through text-slate-400' : 'text-slate-900'}">${s.sourceLabel}</div>
+              <div class="text-xs text-slate-500">${(s.lines || []).map(l => `${l.itemName} (${l.variantColor || ''}) × ${l.qty}`).join(' • ')}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-emerald-700 tabular-nums">${formatNumber(s.total)}</span>
+              ${!s.undone ? `<button type="button" onclick="undoSale('${s.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer">تراجع</button>` : `<span class="text-xs text-slate-400 font-bold">مُسترجع</span>`}
+            </div>
+          </div>
+        `).join('')
         : `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-sm text-slate-500">لا توجد عمليات خصم بعد.</div>`;
+    }
+
+    function undoSale(saleId) {
+      const sale = state.sales.find(s => s.id === saleId);
+      if (!sale || sale.undone) return;
+      (sale.lines || []).forEach(l => {
+        const item = state.items.find(i => i.id === l.itemId);
+        const variant = item?.variants?.find(v => v.id === l.variantId) || item?.variants?.[0];
+        if (variant) variant.qty = Number(variant.qty || 0) + Number(l.qty || 0);
+      });
+      sale.undone = true;
+      saveState();
+      renderStats();
+      renderInventory();
+      renderHistory();
+      showToast('تم التراجع عن الخصم وإعادة الكميات');
     }
 
     function openVariantManager(itemId) {
@@ -366,12 +498,15 @@
       if (!item) return;
       document.getElementById('addVariantForm').dataset.itemId = itemId;
       document.getElementById('variantModalTitle').textContent = `ألوان: ${item.name}`;
+      document.getElementById('variantModalSubtitle').textContent = `الوحدة: ${item.unit} • الإجمالي: ${formatNumber(getTotalStock(item))}`;
       document.getElementById('variantsListContainer').innerHTML = item.variants.map(v => `
-        <div class="flex items-center justify-between border border-slate-200 rounded-2xl p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border border-slate-200 rounded-2xl p-3">
           <span class="font-bold text-sm">${v.color} (${v.qty} ${item.unit})</span>
-          <div class="flex gap-2">
-            <button type="button" onclick="adjustQty('${item.id}','${v.id}',-1)" class="px-3 py-1 rounded-xl bg-rose-50 text-rose-700 font-bold cursor-pointer">-</button>
-            <button type="button" onclick="adjustQty('${item.id}','${v.id}',1)" class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 font-bold cursor-pointer">+</button>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="adjustQty('${item.id}','${v.id}',-5)" class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer">-5</button>
+            <button type="button" onclick="adjustQty('${item.id}','${v.id}',-1)" class="px-3 py-1 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer">-1</button>
+            <button type="button" onclick="adjustQty('${item.id}','${v.id}',1)" class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer">+1</button>
+            <button type="button" onclick="adjustQty('${item.id}','${v.id}',5)" class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer">+5</button>
           </div>
         </div>
       `).join('');
@@ -388,43 +523,283 @@
       openVariantManager(itemId);
     }
 
+    function matchInventoryLine(nameHint, colorHint) {
+      const n = String(nameHint || '').trim().toLowerCase();
+      const c = String(colorHint || '').trim().toLowerCase();
+      let item = state.items.find(i =>
+        i.name.toLowerCase().includes(n) ||
+        n.includes(i.name.toLowerCase()) ||
+        (i.aliases || []).some(a => n.includes(a.toLowerCase()) || a.toLowerCase().includes(n))
+      ) || state.items[0];
+
+      let variant = item?.variants?.[0];
+      if (item && c) {
+        const foundVar = (item.variants || []).find(v =>
+          v.color.toLowerCase().includes(c) ||
+          c.includes(v.color.toLowerCase()) ||
+          (v.aliases || []).some(a => c.includes(a.toLowerCase()) || a.toLowerCase().includes(c))
+        );
+        if (foundVar) variant = foundVar;
+      }
+      return { itemId: item?.id || '', variantId: variant?.id || '' };
+    }
+
     function loadSampleReceipt(num) {
       const sample = SAMPLE_RECEIPTS[num];
       state.currentReceiptLabel = sample.label;
+      state.compressedImageBase64 = '';
       document.getElementById('receiptSourceLabel').textContent = sample.label;
-      document.getElementById('receiptVisualContent').innerHTML = sample.handwriting.map(h => `<div>${h}</div>`).join('');
-      state.extractedRows = sample.lines.map((l, idx) => ({
-        uid: `${Date.now()}-${idx}`,
-        rawText: l.rawText,
-        itemId: state.items[0]?.id || '',
-        variantId: state.items[0]?.variants?.[0]?.id || '',
-        qty: l.qty,
-        mode: l.mode,
-      }));
+      document.getElementById('receiptVisualContent').innerHTML = `<div class="w-full space-y-1.5 text-right">${sample.handwriting.map(h => `<div class="font-bold">${h}</div>`).join('')}</div>`;
+      document.getElementById('receiptStatusText').textContent = 'ورقة تجريبية جاهزة للخصم';
+      state.extractedRows = sample.lines.map((l, idx) => {
+        const m = matchInventoryLine(l.itemHint, l.colorHint);
+        return {
+          uid: `${Date.now()}-${idx}`,
+          rawText: l.rawText,
+          itemId: m.itemId,
+          variantId: m.variantId,
+          qty: Number(l.qty || 1),
+          mode: l.mode || 'retail',
+        };
+      });
       renderExtractedRows();
+    }
+
+    async function compressImageFile(file, maxWidth = 1280, quality = 0.75) {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+      const img = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = dataUrl;
+      });
+
+      const scale = Math.min(1, maxWidth / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressedUrl = canvas.toDataURL('image/jpeg', quality);
+      return { dataUrl: compressedUrl, base64: compressedUrl.split(',')[1] };
+    }
+
+    async function analyzeReceiptWithGemini() {
+      const apiKey = (document.getElementById('visionApiKeyInput').value || state.visionCfg.apiKey || '').trim();
+      const model = document.getElementById('visionModelSelect').value || 'gemini-2.5-flash';
+
+      if (!state.compressedImageBase64) {
+        showToast('التقط صورة للورقة أولاً أو اختر ورقة تجريبية');
+        return;
+      }
+      if (!apiKey) {
+        showToast('أدخل Gemini API Key أولاً في الإعدادات المحلية');
+        return;
+      }
+
+      const btn = document.getElementById('analyzeReceiptBtn');
+      const statusEl = document.getElementById('receiptStatusText');
+      btn.disabled = true;
+      statusEl.textContent = 'جاري قراءة الخط اليدوي ومطابقة المواد...';
+
+      const catalogSummary = state.items.map(i => ({
+        name: i.name,
+        aliases: i.aliases || [],
+        variants: (i.variants || []).map(v => ({ color: v.color, aliases: v.aliases || [] })),
+      }));
+
+      const prompt = [
+        'أنت مساعد جرد لمخزن مواد بناء. اقرأ ورقة المبيعات المكتوبة باليد في الصورة واستخرج المواد المباعة فقط.',
+        'طابق الأسماء والألوان قدر الإمكان مع القائمة التالية:',
+        JSON.stringify(catalogSummary),
+        'أعد JSON فقط بهذا الشكل بدون أي شرح:',
+        '{"lines":[{"rawText":"...","itemName":"...","color":"...","qty":1,"mode":"retail"}]}',
+      ].join('\n');
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inlineData: { mimeType: 'image/jpeg', data: state.compressedImageBase64 } },
+                ],
+              }],
+              generationConfig: { responseMimeType: 'application/json' },
+            }),
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || 'فشل استدعاء خدمة القراءة');
+
+        const rawJsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(rawJsonText);
+        const lines = Array.isArray(parsed.lines) ? parsed.lines : [];
+
+        if (!lines.length) {
+          statusEl.textContent = 'لم يتم التعرف على أسطر واضحة، يمكنك الإضافة يدوياً.';
+          return;
+        }
+
+        state.extractedRows = lines.map((l, idx) => {
+          const matched = matchInventoryLine(l.itemName || l.rawText, l.color);
+          return {
+            uid: `${Date.now()}-${idx}`,
+            rawText: l.rawText || `${l.itemName || 'مادة'} ${l.color || ''}`.trim(),
+            itemId: matched.itemId,
+            variantId: matched.variantId,
+            qty: Math.max(1, Number(l.qty || 1)),
+            mode: l.mode === 'wholesale' ? 'wholesale' : 'retail',
+          };
+        });
+
+        renderExtractedRows();
+        statusEl.textContent = `تم استخراج ${state.extractedRows.length} مادة بنجاح`;
+
+        if (document.getElementById('deductModeSelect').value === 'auto') {
+          executeDeduction();
+        }
+      } catch (err) {
+        statusEl.textContent = `خطأ: ${err.message}`;
+        showToast(`تعذر التحليل: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function renderExtractedRows() {
       let total = 0;
-      document.getElementById('extractedRowsContainer').innerHTML = state.extractedRows.map(r => {
+      const container = document.getElementById('extractedRowsContainer');
+      if (!state.extractedRows.length) {
+        container.innerHTML = `<div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-6 text-center text-xs text-slate-500">لا توجد أسطر مستخرجة بعد.</div>`;
+        document.getElementById('estimatedTotal').textContent = '0';
+        return;
+      }
+
+      container.innerHTML = state.extractedRows.map(r => {
         const item = state.items.find(i => i.id === r.itemId) || state.items[0];
+        if (!item) return '';
+        const variant = (item.variants || []).find(v => v.id === r.variantId) || item.variants?.[0];
+        const available = Number(variant?.qty || 0);
+        const shortage = Number(r.qty || 1) > available;
         const price = r.mode === 'wholesale' ? item.wholesalePrice : item.retailPrice;
-        total += price * r.qty;
+        total += price * Number(r.qty || 0);
+
         return `
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
-            <div class="text-xs font-bold">${r.rawText} — الكمية: ${r.qty}</div>
-            <select onchange="changeRowVariant('${r.uid}', this.value)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
-              ${item.variants.map(v => `<option value="${v.id}" ${v.id === r.variantId ? 'selected' : ''}>${v.color} (متبقي: ${v.qty})</option>`).join('')}
-            </select>
+          <div class="rounded-2xl p-3 space-y-2 border ${shortage ? 'bg-rose-50/70 border-rose-300' : 'bg-slate-50 border-slate-200'}">
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span>${r.rawText}</span>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] ${r.mode === 'wholesale' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${r.mode === 'wholesale' ? 'جملة' : 'مفرد'}</span>
+                <button type="button" onclick="removeExtractedRow('${r.uid}')" class="text-rose-600 cursor-pointer">حذف</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <select onchange="changeRowItem('${r.uid}', this.value)" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold">
+                ${state.items.map(it => `<option value="${it.id}" ${it.id === item.id ? 'selected' : ''}>${it.name}</option>`).join('')}
+              </select>
+              <select onchange="changeRowVariant('${r.uid}', this.value)" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold">
+                ${(item.variants || []).map(v => `<option value="${v.id}" ${v.id === variant?.id ? 'selected' : ''}>${v.color} (متبقي: ${v.qty})</option>`).join('')}
+              </select>
+              <select onchange="changeRowMode('${r.uid}', this.value)" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold">
+                <option value="retail" ${r.mode !== 'wholesale' ? 'selected' : ''}>مفرد</option>
+                <option value="wholesale" ${r.mode === 'wholesale' ? 'selected' : ''}>جملة</option>
+              </select>
+              <input type="number" min="1" value="${r.qty}" onchange="changeRowQty('${r.uid}', this.value)" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums" />
+            </div>
+            ${shortage ? `<div class="text-[11px] font-bold text-rose-700">⚠️ الكمية المطلوبة أكبر من المتوفر (${available}) — سيُخصم المتوفر فقط أو عدّل الكمية.</div>` : ''}
           </div>
         `;
       }).join('');
       document.getElementById('estimatedTotal').textContent = formatNumber(total);
     }
 
+    function changeRowItem(uid, itemId) {
+      const row = state.extractedRows.find(r => r.uid === uid);
+      const item = state.items.find(i => i.id === itemId);
+      if (row && item) {
+        row.itemId = item.id;
+        row.variantId = item.variants?.[0]?.id || '';
+        renderExtractedRows();
+      }
+    }
+
     function changeRowVariant(uid, variantId) {
       const row = state.extractedRows.find(r => r.uid === uid);
-      if (row) row.variantId = variantId;
+      if (row) {
+        row.variantId = variantId;
+        renderExtractedRows();
+      }
+    }
+
+    function changeRowMode(uid, mode) {
+      const row = state.extractedRows.find(r => r.uid === uid);
+      if (row) {
+        row.mode = mode === 'wholesale' ? 'wholesale' : 'retail';
+        renderExtractedRows();
+      }
+    }
+
+    function changeRowQty(uid, qty) {
+      const row = state.extractedRows.find(r => r.uid === uid);
+      if (row) {
+        row.qty = Math.max(1, Number(qty || 1));
+        renderExtractedRows();
+      }
+    }
+
+    function removeExtractedRow(uid) {
+      state.extractedRows = state.extractedRows.filter(r => r.uid !== uid);
+      renderExtractedRows();
+    }
+
+    function executeDeduction() {
+      if (!state.extractedRows.length) {
+        showToast('لا توجد مواد للخصم');
+        return;
+      }
+      let total = 0;
+      const lines = [];
+      state.extractedRows.forEach(r => {
+        const item = state.items.find(i => i.id === r.itemId) || state.items[0];
+        if (!item) return;
+        const v = (item.variants || []).find(x => x.id === r.variantId) || item.variants?.[0];
+        const available = Number(v?.qty || 0);
+        const requested = Math.max(1, Number(r.qty || 1));
+        const actualDeducted = Math.min(requested, available);
+        const price = r.mode === 'wholesale' ? item.wholesalePrice : item.retailPrice;
+        total += price * actualDeducted;
+        if (v) v.qty = Math.max(0, available - actualDeducted);
+        lines.push({ itemId: item.id, itemName: item.name, variantId: v?.id || '', variantColor: v?.color || '', qty: actualDeducted, mode: r.mode });
+      });
+
+      const saleId = `sale-${Date.now()}`;
+      state.sales.unshift({
+        id: saleId,
+        createdAt: new Date().toISOString(),
+        sourceLabel: state.currentReceiptLabel,
+        lines,
+        total,
+        undone: false,
+      });
+
+      saveState();
+      renderStats();
+      renderInventory();
+      renderHistory();
+      closeModal('sellPhotoModal');
+      showToast('تم خصم المواد من المخزون', saleId);
     }
 
     const openModal = (id) => { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); };
@@ -437,10 +812,52 @@
     });
 
     document.getElementById('openAddItemBtn').addEventListener('click', () => openModal('addItemModal'));
-    document.getElementById('openSellPhotoBtn').addEventListener('click', () => { loadSampleReceipt(1); openModal('sellPhotoModal'); });
+    document.getElementById('openSellPhotoBtn').addEventListener('click', () => {
+      if (!state.extractedRows.length) loadSampleReceipt(1);
+      openModal('sellPhotoModal');
+    });
     document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
     document.getElementById('sampleReceipt1Btn').addEventListener('click', () => loadSampleReceipt(1));
     document.getElementById('sampleReceipt2Btn').addEventListener('click', () => loadSampleReceipt(2));
+    document.getElementById('saveVisionSettingsBtn').addEventListener('click', saveVisionConfig);
+    document.getElementById('analyzeReceiptBtn').addEventListener('click', analyzeReceiptWithGemini);
+    document.getElementById('confirmDeductBtn').addEventListener('click', executeDeduction);
+
+    document.getElementById('addManualRowBtn').addEventListener('click', () => {
+      const first = state.items[0];
+      if (!first) return;
+      state.extractedRows.push({
+        uid: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        rawText: 'سطر يدوي',
+        itemId: first.id,
+        variantId: first.variants?.[0]?.id || '',
+        qty: 1,
+        mode: 'retail',
+      });
+      renderExtractedRows();
+    });
+
+    document.getElementById('receiptCameraInput').addEventListener('change', async (e) => {
+      const input = e.target;
+      const file = input.files?.[0];
+      if (!file) return;
+      document.getElementById('receiptStatusText').textContent = 'جاري ضغط الصورة...';
+      try {
+        const compressed = await compressImageFile(file);
+        state.compressedImageBase64 = compressed.base64;
+        state.currentReceiptLabel = file.name || 'صورة ورقة';
+        document.getElementById('receiptSourceLabel').textContent = state.currentReceiptLabel;
+        document.getElementById('receiptVisualContent').innerHTML = `<img src="${compressed.dataUrl}" alt="معاينة الورقة" class="max-h-48 w-auto rounded-2xl border border-amber-300 object-contain" />`;
+        document.getElementById('receiptStatusText').textContent = 'تم ضغط الصورة — اضغط «تحليل الخط اليدوي»';
+        if (state.visionCfg.apiKey && document.getElementById('deductModeSelect').value === 'auto') {
+          await analyzeReceiptWithGemini();
+        }
+      } catch {
+        document.getElementById('receiptStatusText').textContent = 'تعذر قراءة الصورة';
+      } finally {
+        input.value = '';
+      }
+    });
 
     document.getElementById('addItemForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -465,31 +882,49 @@
       saveState(); renderStats(); renderInventory(); openVariantManager(itemId); e.target.reset();
     });
 
-    document.getElementById('confirmDeductBtn').addEventListener('click', () => {
-      let total = 0;
-      const lines = state.extractedRows.map(r => {
-        const item = state.items.find(i => i.id === r.itemId);
-        const v = item.variants.find(x => x.id === r.variantId) || item.variants[0];
-        const price = r.mode === 'wholesale' ? item.wholesalePrice : item.retailPrice;
-        total += price * r.qty;
-        v.qty = Math.max(0, v.qty - r.qty);
-        return { itemId: item.id, itemName: item.name, qty: r.qty, mode: r.mode };
-      });
-      state.sales.unshift({ id: `sale-${Date.now()}`, createdAt: new Date().toISOString(), sourceLabel: state.currentReceiptLabel, lines, total, undone: false });
-      saveState(); renderStats(); renderInventory(); renderHistory(); closeModal('sellPhotoModal'); showToast('تم الخصم');
-    });
-
-    document.getElementById('tabInventoryBtn').addEventListener('click', () => {
+    const invTab = document.getElementById('tabInventoryBtn');
+    const histTab = document.getElementById('tabHistoryBtn');
+    invTab.addEventListener('click', () => {
       document.getElementById('inventorySection').classList.remove('hidden');
       document.getElementById('historySection').classList.add('hidden');
+      invTab.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white transition cursor-pointer';
+      histTab.className = 'px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-2';
     });
-    document.getElementById('tabHistoryBtn').addEventListener('click', () => {
+    histTab.addEventListener('click', () => {
       document.getElementById('inventorySection').classList.add('hidden');
       document.getElementById('historySection').classList.remove('hidden');
+      histTab.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white transition cursor-pointer flex items-center gap-2';
+      invTab.className = 'px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
     });
     document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderInventory(); });
     document.getElementById('lowStockFilterBtn').addEventListener('click', () => { state.onlyLowStock = !state.onlyLowStock; renderInventory(); });
-    document.getElementById('resetDemoBtn').addEventListener('click', () => { state.items = structuredClone(DEMO_ITEMS); state.sales = []; saveState(); renderStats(); renderInventory(); renderHistory(); showToast('تمت الاستعادة'); });
+    document.getElementById('resetDemoBtn').addEventListener('click', () => { state.items = cloneData(DEMO_ITEMS); state.sales = []; saveState(); renderStats(); renderInventory(); renderHistory(); showToast('تمت الاستعادة'); });
+
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ items: state.items, sales: state.sales }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `makhzon-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importBackupInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data.items)) state.items = data.items;
+        if (Array.isArray(data.sales)) state.sales = data.sales;
+        saveState(); renderStats(); renderInventory(); renderHistory();
+        showToast('تم استيراد النسخة الاحتياطية');
+      } catch {
+        showToast('ملف النسخة غير صالح');
+      } finally {
+        e.target.value = '';
+      }
+    });
 
     loadState();
     renderStats();
